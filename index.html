@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio</title>
+<style>
+body{margin:0;background:#161618;color:#f5f3eb;font:1rem Arial,sans-serif;display:grid;min-height:100svh;place-items:center}
+nav{position:absolute;right:5vw;top:5vh}
+button{font:inherit;color:inherit;border:0;background:none;padding:14px;cursor:pointer}
+button[aria-pressed=true]{color:#c1fc69;text-decoration:underline;text-underline-offset:6px}
+h1{font-size:clamp(3rem,18vw,17rem);letter-spacing:-.08em;margin:0;line-height:1}
+h1:after{content:'.';color:#c1fc69}
+p{margin-left:.5em;color:#ccc}
+</style>
+<nav><button lang="en" aria-pressed="true">EN</button><button lang="pl" aria-pressed="false">PL</button></nav>
+<main><h1>Portfolio</h1><p aria-live="polite">Selected work coming soon.</p></main>
+<script>
+const buttons=document.querySelectorAll('button');
+function setLanguage(lang){
+ document.documentElement.lang=lang;
+ document.querySelector('p').textContent=lang==='pl'?'Wybrane prace już wkrótce.':'Selected work coming soon.';
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b.lang===lang));
+}
+buttons.forEach(b=>b.onclick=()=>{setLanguage(b.lang);localStorage.lang=b.lang});
+setLanguage(localStorage.lang==='pl'?'pl':'en');
+</script></html>
