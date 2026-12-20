@@ -1,26 +1,36 @@
 <!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portfolio</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palina Sobal — Portfolio</title>
 <style>
-body{margin:0;background:#161618;color:#f5f3eb;font:1rem Arial,sans-serif;display:grid;min-height:100svh;place-items:center}
-nav{position:absolute;right:5vw;top:5vh}
-button{font:inherit;color:inherit;border:0;background:none;padding:14px;cursor:pointer}
-button[aria-pressed=true]{color:#c1fc69;text-decoration:underline;text-underline-offset:6px}
-h1{font-size:clamp(3rem,18vw,17rem);letter-spacing:-.08em;margin:0;line-height:1}
-h1:after{content:'.';color:#c1fc69}
-p{margin-left:.5em;color:#ccc}
+*{box-sizing:border-box}body{margin:0;background:#f6f3e9;color:#191917;min-height:100svh;padding:0 4vw;display:flex;flex-direction:column;font:14px Arial,sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;min-height:84px;font: bold 13px monospace;text-transform:uppercase;letter-spacing:.04em}header{border-bottom:1px solid}footer{border-top:1px solid;font-weight:400}b{font:900 26px Arial;letter-spacing:-2px}b i{color:#ff5428}button{font:inherit;background:none;color:inherit;border:0;cursor:pointer;padding:12px;border-radius:50%}button[aria-pressed=true]{background:#191917;color:#fff}main{margin:auto;width:min(100%,145vh);padding:4vh 0}h1{margin:0}svg{display:block;width:100%;overflow:visible;fill:currentColor}p{display:flex;justify-content:space-between;align-items:baseline;margin:2vh 0 0;font-size:clamp(18px,2.4vw,44px);letter-spacing:-.05em}em{font:italic 0.85em Georgia;letter-spacing:-.03em}#cat{cursor:pointer}#cat:focus-visible{outline:2px dashed coral}#cat:hover #ear{transform:rotate(7deg);transform-origin:635px 96px}#ear{transition:.18s}footer span:first-child:before{content:'✳';color:#eb4921;font:24px Arial;vertical-align:middle;margin-right:9px}
+@media(max-width:650px){header,footer{font-size:10px;min-height:72px}p{flex-direction:column;gap:10px;font-size:24px}#cat{transform:translate(-164px,-85px) scale(1.3)}svg{margin-top:28vw}footer span:first-child{max-width:70%}header span{margin-left:12px}}
 </style>
-<nav><button lang="en" aria-pressed="true">EN</button><button lang="pl" aria-pressed="false">PL</button></nav>
-<main><h1>Portfolio</h1><p aria-live="polite">Selected work coming soon.</p></main>
+<header><b>PS<i>.</i></b><span>Portfolio / 2026</span><nav><button lang="en">EN</button><button lang="pl">PL</button></nav></header>
+<main><h1 aria-label="Palina Sobal"><svg viewBox="0 0 1000 420" xmlns="http://www.w3.org/2000/svg">
+<text x="-5" y="415" textLength="1005" lengthAdjust="spacingAndGlyphs" font-family="Arial,sans-serif" font-size="184" font-weight="1000" letter-spacing="-10">PALINA SOBAL</text>
+<g id="cat" tabindex="0" role="button">
+<path d="M300 287Q305 176 420 156Q540 140 613 206L676 286Z"/>
+<path d="M354 253C183 310 116 163 216 114C268 90 286 38 234 32" fill="none" stroke="currentColor" stroke-width="34" stroke-linecap="round"/>
+<path id="ear" d="M550 116Q534 2 548 7Q585 16 646 81Z"/>
+<path d="M680 72Q760 -4 767 15L758 149Q804 289 659 290Q515 292 540 150Q541 47 680 72Z"/>
+<g id="eyes"><ellipse cx="611" cy="157" rx="38" ry="40" fill="#93c6ee"/><ellipse cx="694" cy="157" rx="38" ry="40" fill="#ffab30"/><g id="look"><ellipse cx="611" cy="157" rx="13" ry="23"/><ellipse cx="694" cy="157" rx="13" ry="23"/></g></g>
+<path d="M645 206L661 206L653 215Z" fill="#f6f3e9"/>
+<g stroke="currentColor" stroke-width="3" fill="none"><path d="M559 210L473 192M559 222L465 226M747 208L834 183M749 221L845 220"/></g>
+<g stroke="#f6f3e9" stroke-width="4" stroke-linecap="round"><path d="M489 273C503 227 577 242 571 294C566 338 479 329 489 273M714 277C725 231 794 241 794 287C794 341 702 330 714 277"/><path d="M514 320l2 -18M539 321l2 -17M741 321l1 -18M768 320l-1 -17"/></g>
+</g></svg></h1>
+<p><span id="job"></span><em aria-live="polite" id="joke"></em></p></main>
+<footer><span id="status"></span><span>Katowice, PL</span></footer>
 <script>
-const buttons=document.querySelectorAll('button');
-function setLanguage(lang){
- document.documentElement.lang=lang;
- document.querySelector('p').textContent=lang==='pl'?'Wybrane prace już wkrótce.':'Selected work coming soon.';
- buttons.forEach(b=>b.setAttribute('aria-pressed',b.lang===lang));
-}
-buttons.forEach(b=>b.onclick=()=>{setLanguage(b.lang);localStorage.lang=b.lang});
-setLanguage(localStorage.lang==='pl'?'pl':'en');
+const $=s=>document.querySelector(s),cat=$('#cat');let asleep=false;
+function render(lang){const pl=lang==='pl';document.documentElement.lang=lang;
+$('#job').textContent=pl?'Grafika 3D i animacja':'3D art & animation';
+$('#joke').textContent=asleep?(pl?'Dyrektor artystyczny ma przerwę.':'Art director on a break.'):(pl?'Pod ścisłym nadzorem kota.':'Under strict feline supervision.');
+$('#status').textContent=pl?'Wybrane prace już wkrótce':'Selected work coming soon';
+cat.setAttribute('aria-label',asleep?(pl?'Obudź kota':'Wake the cat'):(pl?'Pogłaszcz kota':'Pet the cat'));
+$('#eyes').setAttribute('transform',asleep?'translate(0 151) scale(1 .04)':'translate(0 0)');
+document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.lang===lang))}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{render(b.lang);localStorage.lang=b.lang});render(localStorage.lang==='pl'?'pl':'en');
+cat.onclick=()=>{asleep=!asleep;render(document.documentElement.lang)};cat.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();cat.onclick()}};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)window.onpointermove=e=>{let r=$('#eyes').getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,d=Math.max(60,Math.hypot(x,y));$('#look').setAttribute('transform','translate('+16*x/d+' '+13*y/d+')')};
 </script></html>
