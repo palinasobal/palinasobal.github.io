@@ -8,7 +8,7 @@
 <style>
 :root{--paper:#e5e7ff;--ink:#252356;--orange:#f4792b;--leaf:#70e197;--nav:74px;--side:5vw;--foot:70px}
 *{box-sizing:border-box}
-html{scroll-padding-top:var(--nav);scroll-behavior:smooth}
+html{scroll-padding-top:var(--nav)}
 body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 Arial,Helvetica,sans-serif;letter-spacing:-.02em}
 h1,h2,h3,p,figure,dl,dd{margin:0}
 a,button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;text-decoration:none;border:0;padding:0;background:none;-webkit-tap-highlight-color:transparent}
@@ -46,7 +46,7 @@ figcaption strong,h3{font-size:clamp(18px,1.55vw,25px);font-weight:500;letter-sp
 small,dt{font-size:13px;letter-spacing:0;opacity:.8}
 .note{font-size:14px;opacity:.85;margin-top:6px;max-width:60ch}
 .more{text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:10px 0}
-#motion .pair{--ratio:1.77778fr 1fr}#digital .pair{--ratio:1fr 1.65fr;align-items:center}
+#motion .pair{--ratio:1.77778fr 1fr!important}#digital .pair{--ratio:1fr 1.65fr!important;align-items:center}
 #photo .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
 #photo h3{margin-top:25px}
 #about{padding-bottom:150px}
@@ -63,8 +63,8 @@ dialog button{font-size:26px;width:50px;height:50px}#close{position:absolute;top
 #trail.show{opacity:1}.show #friend{pointer-events:auto}
 #friend{width:80px;height:66px;position:absolute;bottom:6px;left:0;will-change:transform;cursor:pointer}
 #friend svg{width:100%}.pet{transform-origin:50px 47px}.left .pet{transform:scaleX(-1)}
-.paw{width:14px;bottom:7px;position:absolute;color:var(--ink);animation:fade 2.1s forwards}
-@keyframes fade{from{opacity:.48}to{opacity:0}}
+.paw{width:14px;bottom:7px;position:absolute;color:var(--ink);animation:fade 2.8s forwards}
+@keyframes fade{from{opacity:.58}to{opacity:0}}
 .leg{transform-box:fill-box;transform-origin:50% 0}.moving .leg{animation:step .38s linear infinite alternate}.moving .alt{animation-delay:-.38s}
 @keyframes step{0%{transform:rotate(-28deg)}100%{transform:rotate(32deg) translateY(-2px)}}
 .swish{transform-origin:33px 54px;animation:swish 2.3s ease-in-out infinite alternate}@keyframes swish{to{transform:rotate(19deg)}}
@@ -157,7 +157,7 @@ const gallery=[
  work('pencils','Still life with a pear','Martwa natura z gruszką',dual('Coloured pencils','Kredki')+' · 50 × 70 cm · 2026'),
  pair(work('guardian','Magic Guardian','Magiczny Strażnik','Procreate · 2025'),work('sword','Sword of Destiny','Miecz losu','Unity, C# · 2025',{note:['I programmed this 2D platformer using existing artwork. Fight your way to the sword.','Zaprogramowałam platformówkę 2D, korzystając z gotowych grafik. Pokonaj przeciwników i dotrzyj do miecza.']})),
  ['I','II','III'].map((s,i)=>work('roof'+(i+1),'Life on the Rooftops '+s,'Codzienność na dachach '+s,'2026')).join(''),
- '<div class="bio"><p>'+dual('I’m Palina, a 3D artist based in Katowice. I like building rooms that tell you who lives there, even when nobody’s home.','Jestem Palina. Mieszkam w Katowicach i zajmuję się grafiką 3D. Lubię tworzyć wnętrza, po których można poznać mieszkańców, nawet gdy nikogo nie ma w domu.')+'</p><dl><dt>'+dual('Education','Edukacja')+'</dt><dd>'+dual('New Media · Academy of Fine Arts in Katowice','Nowe Media · Akademia Sztuk Pięknych w Katowicach')+'<span>'+dual('2026 – present','od 2026')+'</span></dd><dd>'+dual('Art and Design preparatory course · Cracow University of Technology','Kurs przygotowawczy na kierunki artystyczne i projektowe · Politechnika Krakowska')+'<span>2025 – 2026</span></dd><dt>'+dual('Focus','Specjalizacja')+'</dt><dd>'+dual('3D environments, props, character animation and game art','Środowiska 3D, rekwizyty, animacja postaci i grafika do gier')+'</dd><dt>'+dual('Tools','Narzędzia')+'</dt><dd>Blender, 3ds Max, Corona Renderer, Unity, C#, Photoshop, Illustrator, Procreate, Cavalry</dd><dt>'+dual('Languages','Języki')+'</dt><dd>'+dual('Polish, English, Belarusian, Russian','Polski, angielski, białoruski, rosyjski')+'</dd></dl></div><a class="back" href="#home">'+dual('Back to top ↑','Do góry ↑')+'</a>'
+ '<div class="bio"><p>'+dual('I’m Palina, a 3D artist based in Katowice. I like building rooms that tell you who lives there, even when nobody’s home.','Mam na imię Palina. Mieszkam w Katowicach i zajmuję się grafiką 3D. Lubię tworzyć wnętrza, po których można poznać mieszkańców, nawet gdy nikogo nie ma w domu.')+'</p><dl><dt>'+dual('Education','Edukacja')+'</dt><dd>'+dual('New Media · Academy of Fine Arts in Katowice','Nowe Media · Akademia Sztuk Pięknych w Katowicach')+'<span>'+dual('2026 – present','od 2026')+'</span></dd><dd>'+dual('Art and Design preparatory course · Cracow University of Technology','Kurs przygotowawczy na kierunki artystyczne i projektowe · Politechnika Krakowska')+'<span>2025 – 2026</span></dd><dt>'+dual('Focus','Specjalizacja')+'</dt><dd>'+dual('3D environments, props, character animation and game art','Środowiska 3D, rekwizyty, animacja postaci i grafika do gier')+'</dd><dt>'+dual('Tools','Narzędzia')+'</dt><dd>Blender, 3ds Max, Corona Renderer, Unity, C#, Photoshop, Illustrator, Procreate, Cavalry</dd><dt>'+dual('Languages','Języki')+'</dt><dd>'+dual('Polish, English, Belarusian, Russian','Polski, angielski, białoruski, rosyjski')+'</dd></dl></div><a class="back" href="#home">'+dual('Back to top ↑','Do góry ↑')+'</a>'
 ];
 $('#work').innerHTML=sections.map(([id,en,po],i)=>'<section id="'+id+'"><h2>'+dual(en,po)+'</h2><div class="'+(id==='about'?'profile':'grid')+'">'+gallery[i]+'</div></section>').join('');
 $('nav').innerHTML=[5,0,1,2,3,4].map(i=>{const [id,en,po]=sections[i];return '<a href="#'+id+'">'+dual(en,id==='traditional'?'Tradycyjne':po)+'</a>'}).join('');
@@ -188,17 +188,20 @@ const cats=[
  ['#d78955','#743723','#c6f790','nap','M30 41q14-12 19 2l-18 11Z','M57 23l11-3q-4 12-11 12Z']
 ];
 let x=0,dest=0,stamp=0,last=0,moveFrame=0,side=1,scrollFrame=0;
-function print(at,dir){const el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('viewBox','0 0 32 32');el.innerHTML='<use href="#pad"/>';el.classList.add('paw');el.style.left=at+'px';el.style.bottom=(side===1?10:22)+'px';el.style.transform='rotate('+(dir*90+side*12)+'deg)';trail.insertBefore(el,pet);side=-side;setTimeout(()=>el.remove(),2150)}
+function print(at,dir){const el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('viewBox','0 0 32 32');el.innerHTML='<use href="#pad"/>';el.classList.add('paw');el.style.left=at+'px';el.style.bottom=(side===1?10:22)+'px';el.style.transform='rotate('+(dir*90+side*12)+'deg)';trail.insertBefore(el,pet);side=-side;setTimeout(()=>el.remove(),2850)}
 function move(now){
  const delta=dest-x,dir=Math.sign(delta),dt=Math.min(55,now-(last||now-16));last=now;
  if(Math.abs(delta)>1&&!reduce.matches&&current>=0){
   x+=delta*(1-Math.exp(-dt/(current===3?75:170)));pet.classList.toggle('left',dir<0);pet.classList.add('moving');
-  const gap=innerWidth<650?22:32;
+  const gap=innerWidth<650?18:26;
   while(Math.abs(x-stamp)>gap){const step=Math.sign(x-stamp);print(stamp+pet.offsetWidth/2-7,step);stamp+=step*gap}
   moveFrame=requestAnimationFrame(move);
  }else{x=dest;pet.classList.remove('moving');moveFrame=0;last=0}
  pet.style.transform='translate3d('+x+'px,0,0)';
 }
+const players=all('video');
+const pauseHidden=new IntersectionObserver(entries=>{for(const entry of entries)if(!entry.isIntersecting)entry.target.pause()});
+players.forEach(v=>pauseHidden.observe(v));
 function scrollPet(){
  scrollFrame=0;const line=innerHeight*.35;
  let i=blocks.findLastIndex(el=>el.getBoundingClientRect().top<=line);
@@ -206,6 +209,8 @@ function scrollPet(){
  const changed=current!==i;
  if(changed){current=i;trail.classList.toggle('show',i>=0);trail.inert=i<0;all('nav a').forEach(a=>{if(a.hash==='#'+sections[i]?.[0])a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});all('.paw').forEach(p=>p.remove());if(i>=0){const [fur,mark,eye,mood,patch,cap]=cats[i];pet.style.setProperty('--fur',fur);pet.style.setProperty('--mark',mark);pet.style.setProperty('--eye',eye);pet.className=mood;$('#patch').setAttribute('d',patch);$('#cap').setAttribute('d',cap)}}
  if(i<0)return;
+ const controls=players.some(v=>{const r=v.getBoundingClientRect();return r.bottom>innerHeight-80&&r.bottom<innerHeight+65});
+ trail.style.bottom=controls?"72px":"0";trail.style.background=controls?"transparent":"";trail.style.pointerEvents="none";pet.style.pointerEvents=controls?"none":"";
  const box=blocks[i].getBoundingClientRect();const pct=Math.max(0,Math.min(1,(line-box.top)/Math.max(1,box.height-(i===5?innerHeight-line:0))));
  dest=innerWidth*.045+(innerWidth*.91-pet.offsetWidth)*(i%2?1-pct:pct);
  if(changed||reduce.matches){x=stamp=dest;pet.classList.toggle('left',!!(i%2))}
