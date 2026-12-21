@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#e5e7ff">
+<meta name="theme-color" content="#faf8f1">
 <script>try{if(localStorage.getItem('portfolioTheme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <title>Palina Sobal — 3D & Animation</title>
 <meta name="description" content="Palina Sobal — 3D environments, animation, games, painting and photography. Katowice, Poland.">
 <style>
-:root{--paper:#e5e7ff;--ink:#252356;--orange:#f4792b;--leaf:#70e197;--nav:74px;--side:5vw;--foot:70px}
+:root{--paper:#faf8f1;--ink:#153b32;--orange:#f4792b;--leaf:#70e197;--nav:74px;--side:5vw;--foot:70px}
 *{box-sizing:border-box}
 html{scroll-padding-top:var(--nav)}
 body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 Arial,Helvetica,sans-serif;letter-spacing:-.02em}
@@ -68,15 +68,15 @@ h2{font:400 clamp(34px,3.15vw,57px)/1 var(--serif);letter-spacing:-.05em;text-al
 #stage.wire #picture{background:#3d3d3d;filter:var(--tone,none)}
 #stage.full,#stage:fullscreen{position:fixed;inset:0;z-index:30;background:#11111c;width:100%;height:100dvh}
 #stage.full #picture{cursor:zoom-out}
-.glass,.edge{display:grid;place-items:center;border-radius:100%;background:#fcfcfff2;color:var(--ink);width:42px;height:42px;transition:background .18s,color .18s,opacity .2s;box-shadow:0 1px 12px #15133514}
+.glass,.edge{display:grid;place-items:center;border-radius:100%;background:#fffdf7f5;color:var(--ink);width:42px;height:42px;transition:background .18s,color .18s,opacity .2s;box-shadow:0 1px 12px #153b321a}
 .glass{position:absolute;right:16px;top:14px}.glass svg,.edge svg{width:20px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .edge{position:fixed;top:50%;z-index:10;width:48px;height:48px;transform:translateY(-50%)}#backWork{left:1.6vw}#nextWork{right:1.6vw}.edge svg{width:24px}.edge:hover,.glass:hover{background:var(--ink);color:white}.edge:disabled{visibility:hidden}
 #stage.full .edge{position:absolute;opacity:.75}#stage.full .edge:hover{opacity:1}
-#stage:not(.full) .edge{background:color-mix(in srgb, var(--paper) 91%, white);border:1px solid #25235638;box-shadow:none}
+#stage:not(.full) .edge{background:color-mix(in srgb, var(--paper) 91%, white);border:1px solid var(--line);box-shadow:none}
 #stage:not(.full) .edge:hover{background:var(--ink);color:white}
-#details{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;display:flex;align-items:center;gap:17px;background:rgba(19,18,41,.9);backdrop-filter:blur(16px);color:white;padding:12px 18px;border-radius:15px;width:max-content;max-width:min(90%,680px);font-size:14px;line-height:1.4;transition:opacity .18s;z-index:2}
+#details{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;display:flex;align-items:center;gap:17px;background:rgba(17,46,39,.94);backdrop-filter:blur(16px);color:white;padding:12px 18px;border-radius:15px;width:max-content;max-width:min(90%,680px);font-size:14px;line-height:1.4;transition:opacity .18s;z-index:2}
 #stage.film #details{bottom:80px}
-#desc{font-weight:500}#credit{display:block;font-size:13px;color:#dbdbf6;max-width:46ch}
+#desc{font-weight:500}#credit{display:block;font-size:13px;color:var(--credit);max-width:46ch}
 #switch{flex-shrink:0;display:flex;gap:8px;align-items:center}
 #swap{display:flex;align-items:center;gap:10px;background:#fff1;padding:6px 12px 6px 6px;border-radius:10px;min-height:42px;font-size:13px}#swap:hover,#moreViews:hover{background:#ffffff35}
 #thumb{width:72px;height:49px;border-radius:6px;object-fit:contain;background:#404040}
@@ -143,7 +143,7 @@ header #themePaw svg{width:21px}header .brand:hover{text-decoration:none}header 
 @media(max-height:540px) and (orientation:landscape){header .brand{font-size:17px}header #themePaw svg{width:17px}nav{gap:1.35vw}.dossier{padding:5px 0 12px}.identity .portrait{width:min(22vw,35vh)}#cv h3{padding-top:6px;margin-bottom:6px;font-size:20px}#cv p{margin-bottom:6px}#cv .resume{gap:15px}}
 @media(max-height:540px) and (max-width:700px) and (orientation:landscape){header .brand span{display:none}}
 
-:root{--page:calc(100dvh - var(--nav) - var(--bottom));--frame:calc(var(--page) - var(--section));--line:#25235635}
+:root{--page:calc(100dvh - var(--nav) - var(--bottom));--frame:calc(var(--page) - var(--section));--line:#153b3233}
 html{scroll-padding:var(--nav) 0 var(--bottom);scroll-snap-type:y proximity;overflow-x:hidden;overflow-y:auto}
 body{display:block;height:auto;overflow:visible;padding:var(--nav) 0 var(--bottom);overflow-anchor:none}
 header,#bar{position:fixed;left:0;right:0;z-index:12;background:var(--paper)}header{top:0}#bar{height:var(--bottom);bottom:0}
@@ -165,8 +165,8 @@ html.immersive{overflow:hidden;scroll-snap-type:none}html.immersive .band{z-inde
 @media(max-width:600px){.band .companion{width:43px}.band .number{letter-spacing:0}.band h2.long{font-size:6.8vw}.slot+.slot{margin-top:14px}}
 @media(max-height:540px) and (orientation:landscape){.band .companion{width:36px}.band h2,.band h2.long{font-size:24px}.band .number{font-size:10px}}
 
-:root{color-scheme:light;--secondary:#4e4c78;--rule:#25235650;--paw:var(--ink)}
-:root[data-theme="dark"]{color-scheme:dark;--paper:#17172c;--ink:#eeedff;--secondary:#bbb9df;--line:#c6c2ff42;--rule:#c6c2ff59;--paw:#ff974e}
+:root{color-scheme:light;--secondary:#53665d;--rule:#153b3252;--paw:#d45216;--rust:#a33e15;--credit:#e2e9de}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#17172c;--ink:#eeedff;--secondary:#bbb9df;--line:#c6c2ff42;--rule:#c6c2ff59;--paw:#ff974e;--credit:#dbdbf6}
 .signature{width:max-content;display:flex;align-items:center;gap:1px}
 #themePaw{display:grid;place-items:center;flex:none;width:42px;height:42px;margin-left:-12px;border-radius:50%;color:var(--paw);touch-action:manipulation}
 #themePaw svg{pointer-events:none}
@@ -212,6 +212,16 @@ body>.edge{display:none}#stage.full>.edge:not([hidden]){display:grid}
  :root{--page:calc(100svh - var(--nav) - var(--bottom))}
  html{scroll-snap-type:none}
 }
+
+/* Light theme — warm paper, pine ink and ginger accents */
+:root:not([data-theme="dark"]) :is(nav a[aria-current],header a:hover,.lang button[aria-pressed=true],#enterWorks:hover){
+ color:var(--rust);text-decoration-color:var(--paw);text-decoration-thickness:1.5px
+}
+:root:not([data-theme="dark"]) .lang button[aria-pressed=false]{color:var(--secondary);opacity:1}
+:root:not([data-theme="dark"]) .runner .paw{color:var(--paw)}
+:root:not([data-theme="dark"]) .band .number{color:var(--rust)}
+:root:not([data-theme="dark"]) #enterWorks{text-decoration-color:var(--paw)}
+:root:not([data-theme="dark"]) ::selection{background:#ffd5b1;color:#153b32}
 </style></head><body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
 <symbol id="pad" viewBox="0 0 32 32"><ellipse cx="5" cy="13" rx="3.2" ry="4.4" transform="rotate(-22 5 13)"/><ellipse cx="12" cy="7" rx="3.1" ry="4.6"/><ellipse cx="20" cy="7" rx="3.1" ry="4.6"/><ellipse cx="27" cy="13" rx="3.2" ry="4.4" transform="rotate(22 27 13)"/><path d="M6 24Q16 5 26 24C29 34 19 28 16 28S3 34 6 24"/></symbol>
@@ -531,7 +541,7 @@ function updateTheme(){
  themePaw.setAttribute('aria-pressed',String(dark));
  themePaw.setAttribute('aria-label',tr('Dark theme','Ciemny motyw'));
  themePaw.title=dark?tr('Switch to light theme','Włącz jasny motyw'):tr('Switch to dark theme','Włącz ciemny motyw');
- $('meta[name="theme-color"]').content=dark?'#17172c':'#e5e7ff';
+ $('meta[name="theme-color"]').content=dark?'#17172c':'#faf8f1';
 }
 themePaw.onclick=()=>{
  const root=document.documentElement;
