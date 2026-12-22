@@ -228,6 +228,20 @@ body>.edge{display:none}#stage.full>.edge:not([hidden]){display:grid}
 :root:not([data-theme="dark"]) .band .number{color:var(--rust)}
 :root:not([data-theme="dark"]) #enterWorks{text-decoration-color:var(--paw)}
 :root:not([data-theme="dark"]) ::selection{background:#ffd5b1;color:#153b32}
+</style><style>
+#playSword{position:absolute;top:14px;left:16px;display:flex;gap:10px;align-items:center;padding:0 19px;border:0;height:42px;border-radius:24px;background:#153b32;color:#fffdf7;box-shadow:0 2px 14px #14132230;z-index:3;cursor:pointer;font-weight:600;font-size:15px}
+#playSword::before{content:"";border:6px solid transparent;border-left:10px solid #ff974e;border-right:0}
+[data-theme=dark] #playSword{background:#eeedff;color:#17172c}
+#playSword:is(:hover,:focus-visible){background:#ff974e;color:#17172c}
+#playSword:is(:hover,:focus-visible)::before{border-left-color:#17172c}
+#playBox{position:fixed;inset:0;margin:auto;padding:0;width:min(1160px,96vw,calc((100dvh - 74px) * 1.6));max-width:100vw;max-height:100dvh;border:0;border-radius:14px;color:var(--ink);background:var(--paper);overflow:hidden;touch-action:auto}
+#playBox::backdrop{background:#090916e8}
+#playBox iframe{display:block;width:100%;aspect-ratio:8/5;background:#121321;border:0}
+#playBox form{display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 18px;gap:8px;min-height:48px;font-size:14px}
+#closeSword{color:inherit;font-size:26px;min-width:44px;min-height:44px;border:0;background:none;cursor:pointer}
+#closeSword:hover{color:var(--paw)}
+html:has(#playBox[open]){overflow:hidden}
+@media(pointer:coarse),(max-width:650px){#playBox{width:100vw;border-radius:0}#playBox iframe{height:calc(100dvh - 48px);aspect-ratio:auto}#playBox form{font-size:13px}}
 </style></head><body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
 <symbol id="pad" viewBox="0 0 32 32"><ellipse cx="5" cy="13" rx="3.2" ry="4.4" transform="rotate(-22 5 13)"/><ellipse cx="12" cy="7" rx="3.1" ry="4.6"/><ellipse cx="20" cy="7" rx="3.1" ry="4.6"/><ellipse cx="27" cy="13" rx="3.2" ry="4.4" transform="rotate(22 27 13)"/><path d="M6 24Q16 5 26 24C29 34 19 28 16 28S3 34 6 24"/></symbol>
@@ -261,6 +275,8 @@ body>.edge{display:none}#stage.full>.edge:not([hidden]){display:grid}
 </div>
 </template>
 <div id="stage" hidden>
+<button id="playSword" type="button" aria-haspopup="dialog" hidden></button>
+<dialog id="playBox" aria-label="Sword of Destiny"><form method="dialog"><span id="controlsSword"></span><button id="closeSword" autofocus>×</button></form></dialog>
 <div class="triptych" hidden></div>
 <img id="picture" alt="" draggable="false"><video id="movie" controls playsinline loop hidden preload="metadata"></video>
 <img id="preview" alt="" aria-hidden="true"><button class="glass" id="expand"><svg viewBox="0 0 24 24"><path id="expandIcon"/></svg></button>
@@ -450,7 +466,24 @@ $('#swap').onpointerleave=unpeek;
 movie.onplay=()=>{detailMode='auto';reveal(false)};
 movie.onloadedmetadata=filmSpace;
 
+const playSword=$('#playSword'),playBox=$('#playBox');
+playSword.onclick=e=>{
+ e.stopPropagation();if(key!=='sword'||playBox.open)return;
+ const frame=document.createElement('iframe');frame.title=$('#title').textContent;
+ frame.src='sword/index.html?lang='+(pl?'pl':'en')+'&start=map';frame.allow='autoplay; fullscreen';
+ playBox.setAttribute('aria-label',frame.title);
+ $('#controlsSword').textContent=touch.matches?tr('Move with the arrows · W jump · F interact · ⚔ attack','Strzałki ruch · W skok · F interakcja · ⚔ atak'):tr('A/D or ← → to move · W to jump · Left click to attack · F to interact','A/D lub ← → ruch · W skok · Lewy przycisk myszy atak · F interakcja');
+ $('#closeSword').setAttribute('aria-label',tr('Close game','Zamknij grę'));
+ frame.onload=()=>{if(playBox.open)frame.focus()};
+ playBox.append(frame);playBox.showModal();
+};
+playBox.addEventListener('close',()=>{playBox.querySelector('iframe')?.remove();playSword.focus({preventScroll:true})});
+playBox.addEventListener('click',e=>{e.stopPropagation();if(e.target===playBox)playBox.close()});
+window.addEventListener('message',e=>{
+ if(playBox.open && e.origin===location.origin && e.source===playBox.querySelector('iframe')?.contentWindow && e.data==='sword:close')playBox.close()
+});
 function paint(){
+ playSword.hidden=key!=='sword';playSword.textContent=tr('Play game','Zagraj');
  unpeek();
  const n=indices[current],total=groups[current].length;
  const title=item.querySelector('strong').textContent;
@@ -548,7 +581,7 @@ function go(j,push=false){
  setHash(page.i,push);window.scrollTo({top,behavior:smooth?'smooth':'instant'});gaze();
 }
 function readScroll(){
- raf=0;if(focusMode)return;
+ raf=0;if(focusMode||playBox.open)return;
  const navHeight=$('header').offsetHeight;
  const mid=(navHeight+innerHeight-$('#bar').offsetHeight)/2;
  let winner=0;
@@ -561,7 +594,7 @@ function readScroll(){
  if(winner!==active){activate(winner);setHash(current)}if(mouse)gaze();
 }
 window.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(readScroll)},{passive:true});
-function route(){if(focusMode)full(false);const i=location.hash==='#about'?5:sections.findIndex(s=>'#'+s[0]===location.hash);go(starts[i])}
+function route(){if(playBox.open)playBox.close();if(focusMode)full(false);const i=location.hash==='#about'?5:sections.findIndex(s=>'#'+s[0]===location.hash);go(starts[i])}
 function step(by){if(focusMode){const len=groups[current].length;indices[current]=(indices[current]+by+len)%len;selectWork();labels();walk(false)}else go(active+by)}
 all('nav a,.brand,#enterWorks,#goStart').forEach(a=>a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const i=sections.findIndex(s=>'#'+s[0]===a.hash);go(starts[i],true);if(a.id==='goStart')$('.brand').focus({preventScroll:true});if(a.id==='enterWorks')$('#models-title').focus({preventScroll:true})});
 prev.onclick=()=>step(-1);next.onclick=()=>step(1);
@@ -609,6 +642,7 @@ window.addEventListener('resize',()=>{
  layoutWidth=width;positionPets();walk(true);labels();if(item)filmSpace();if(!focusMode&&active>=0)go(active);
 });
 window.addEventListener('keydown',e=>{
+ if(playBox.open)return;
  if(e.key==='Escape'){if(focusMode)full(false);else if(slide){slide=0;paint()}detailMode='closed';reveal(false);return}
  if(e.altKey||e.metaKey||e.ctrlKey||e.target===movie)return;
  if(e.key==='Home'&&!focusMode){e.preventDefault();go(0);return}if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
