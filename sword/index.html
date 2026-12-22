@@ -14,11 +14,37 @@ button{cursor:pointer;border:1px solid #ffffff73;touch-action:none;border-radius
 button.on{background:#ff974e;color:#17172c}#again{margin:auto;aspect-ratio:auto;border-radius:24px;padding:8px 22px;font-size:15px}
 [hidden]{display:none!important}
 @media (pointer:coarse),(hover:none){body.ready #pad{display:flex}#pad [data-key="3"]{margin-bottom:14px}}
-</style></head><body>
+body{--game:min(100vw,160dvh);--y:calc((100dvh - var(--game)*.625)/2);--x:calc((100vw - var(--game))/2)}
+#trial,#cue,#win{pointer-events:none;position:fixed;color:#fff6e7}
+#trial{top:calc(var(--y) + 2%);right:calc(var(--x) + 2%);display:flex;gap:12px;align-items:center;overflow:hidden;border-radius:7px;background:#201c2bef;font-size:clamp(11px,1.65vw,15px);padding:.5em .9em .65em}
+#guards{color:#ffda92;font-variant-numeric:tabular-nums}
+#meter{position:absolute;bottom:0;left:0;height:3px;background:#f1b95d;width:100%;transform:scaleX(0);transform-origin:left;transition:transform .15s linear}
+#cue{top:calc(var(--y) + var(--game)*.104);left:50%;transform:translateX(-50%);white-space:nowrap;background:#241b2be8;border-radius:30px;padding:6px 16px;font:clamp(13px,2.2vw,21px) Georgia,serif}
+#win{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#2f2538e8,#10101df7);pointer-events:auto;text-align:center;padding:8px;animation:in .32s ease-out}
+@keyframes in{from{opacity:0}to{opacity:1}}
+#win b{letter-spacing:.18em;text-transform:uppercase;color:#ffda92;font-size:clamp(10px,2vw,14px)}
+#win h1{font:normal clamp(34px,min(8vw,12vh),72px)/1.05 Georgia,serif;margin:.18em 0}#win p{margin:0 0 1.2em;color:#eee0cb;font-size:clamp(13px,2vw,18px)}
+.actions{display:flex;gap:10px}#win button{border-radius:24px;aspect-ratio:auto;font-size:clamp(13px,2vw,16px);padding:0 1.3em;height:42px}
+#win #replay{background:#ffda92;color:#211d2c}#win button:hover,#win button:focus-visible{outline:2px solid white;outline-offset:2px}
+body:not(.playing) #pad{display:none}
+@media(max-height:380px){.seal svg{height:46px}}
+@media(max-height:240px){.seal{display:none}}</style></head><body>
 <canvas id="screen" width="960" height="600" tabindex="0" aria-label="Sword of Destiny"></canvas>
-<div id="pad"><div><button data-key="1">←</button><button data-key="2">→</button></div><div><button data-key="4">F</button><button data-key="3">W ↑</button><button data-key="5">⚔</button></div></div>
+<div id="trial" hidden><span id="stage"></span><span id="guards"></span><i id="meter"></i></div>
+<div id="cue" hidden role="status"></div>
+<section id="win" hidden aria-live="polite">
+ <div class="seal"><svg width="78" height="88" viewBox="0 0 78 88" fill="none" aria-hidden="true">
+ <circle cx="39" cy="44" r="35" stroke="#e5b878" opacity=".5"/>
+ <path d="M39 3L47 20V55H31V20Z" fill="#fff3d6"/><path d="M39 3L47 20V55H39Z" fill="#b3bfda"/>
+ <path d="M17 61L21 54L39 51L57 54L61 61L43 59V75H35V59Z" fill="#e5b878"/>
+ <path d="M39 71L45 78L39 85L33 78Z" fill="#ffce6b"/>
+ <path d="M19 19L21 25L26 27L21 29L19 35L17 29L12 27L17 25ZM59 29L61 35L66 37L61 39L59 45L57 39L52 37L57 35Z" fill="#ffe3a7"/>
+ </svg></div>
+ <b id="complete"></b><h1 id="victory"></h1><p id="ending"></p>
+ <div class="actions"><button id="replay"></button><button id="menu"></button></div>
+</section><div id="pad"><div><button data-key="1">←</button><button data-key="2">→</button></div><div><button data-key="3">↑</button><button data-key="5">⚔</button></div></div>
 <div id="loading" role="status"><strong id="name">Sword of Destiny</strong><progress value="0" max="100"></progress><small id="msg"></small><button id="again" hidden></button></div>
-<script src="sword.loader.js"></script>
+<script src="sword.loader.js?v=three"></script>
 <script>
 const params=new URLSearchParams(location.search),pl=params.get('lang')==='pl',tr=(a,b)=>pl?b:a;
 document.documentElement.lang=pl?'pl':'en';
@@ -26,11 +52,40 @@ const el=id=>document.getElementById(id),canvas=el('screen'),msg=el('msg'),bar=d
 document.title=el('name').textContent=tr('Sword of Destiny','Miecz losu');
 canvas.setAttribute('aria-label',document.title);
 const press=new Set(),once=new Set();
-window.readSwordButton=id=>id===6?params.get('start')!=='sword':id<3?press.has(id):once.delete(id);
+window.readSwordButton=id=>id<3?press.has(id):id===5?(once.delete(id)||press.has(id)):once.delete(id);
+const names=tr(['Village road','Sunset pass','Night watch'],['Wiejska droga','Przełęcz o zmierzchu','Nocna straż']);
+el('complete').textContent=tr('3 of 3 trials complete','Ukończone próby · 3 / 3');
+el('victory').textContent=tr('You won!','Zwycięstwo!');
+el('ending').textContent=tr('The Sword of Destiny is yours.','Miecz losu należy do Ciebie.');
+el('replay').textContent=tr('Play again','Zagraj ponownie');
+el('menu').textContent=tr('Main menu','Menu główne');
+let level=0,previous=0,timer;
+function hint(text,ms){
+ clearTimeout(timer);el('cue').hidden=false;el('cue').textContent=text;
+ timer=setTimeout(()=>el('cue').hidden=true,ms);
+}
+function resetKeys(){press.clear();once.clear();document.querySelectorAll('.on').forEach(x=>x.classList.remove('on'))}
+window.swordStage=(n,p,d)=>{
+ const playing=n>0&&n<4;
+ document.body.classList.toggle('playing',playing);
+ el('trial').hidden=!playing;el('win').hidden=n!==4;
+ if(!playing){resetKeys();el('cue').hidden=true;level=n;previous=0;return}
+ if(n!==level||p===0&&previous>0){
+   resetKeys();level=n;
+   el('stage').textContent=n+' / 3  ·  '+names[n-1];
+   hint(tr('Reach the sword →','Dotrzyj do miecza →'),2550);
+ }
+ el('guards').textContent='⚔ '+d+' / '+(2*n-1);
+ el('guards').title=tr('Guards defeated','Pokonani strażnicy');
+ el('meter').style.transform='scaleX('+p/100+')';
+ if(p===100)hint(tr('Sword claimed!','Miecz zdobyty!'),700);
+ previous=p;
+};
+for(const [id,key] of [['replay',7],['menu',8]])el(id).onclick=()=>{resetKeys();once.add(key);canvas.focus({preventScroll:true})};
 for(const button of document.querySelectorAll('#pad button')){
  const id=+button.dataset.key;
  button.setAttribute('aria-label',tr(['','Move left','Move right','Jump','Interact','Attack'][id],['','W lewo','W prawo','Skok','Interakcja','Atak'][id]));
- button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);button.classList.add('on');if(id<3)press.add(id);else once.add(id)};
+ button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);button.classList.add('on');if(id<3||id===5)press.add(id);if(id>=3)once.add(id)};
  button.onlostpointercapture=button.onpointercancel=button.onpointerup=()=>{press.delete(id);button.classList.remove('on')};
  button.oncontextmenu=e=>e.preventDefault();
 }
@@ -45,7 +100,7 @@ async function unpack(key,mime){
   while(i<chunks.length){
    const j=i++;let error;
    for(let pass=0;pass<2;pass++){
-    try{const r=await fetch('sword.'+key+'.'+j+'.bin',{cache:pass?'reload':'default'});if(!r.ok)throw Error(r.status);chunks[j]=await r.arrayBuffer();break}catch(e){error=e}
+    try{const r=await fetch('sword.'+key+'.'+j+'.bin?v=three',{cache:pass?'reload':'default'});if(!r.ok)throw Error(r.status);chunks[j]=await r.arrayBuffer();break}catch(e){error=e}
    }
    if(!chunks[j])throw error;
    show(70*(++loaded)/(counts.data+counts.wasm));
@@ -57,12 +112,12 @@ async function unpack(key,mime){
 }
 async function launch(){
  show(0);
- const manifest=await fetch("build.json",{cache:"no-cache"});
+ const manifest=await fetch("build.json?v=three",{cache:"no-cache"});
  if(!manifest.ok)throw Error("Missing build manifest");
  counts=await manifest.json();
  if(![counts.wasm,counts.data].every(n=>Number.isInteger(n)&&n>0&&n<200))throw Error("Invalid build manifest");
  const [dataUrl,codeUrl]=await Promise.all([unpack('data','application/octet-stream'),unpack('wasm','application/wasm')]);
- const unity=await createUnityInstance(canvas,{dataUrl,codeUrl,frameworkUrl:'sword.framework.js',streamingAssetsUrl:'StreamingAssets',companyName:'Palina Sobal',productName:'Sword of Destiny',productVersion:'1.0',devicePixelRatio:1,matchWebGLToCanvasSize:false},n=>show(70+29*n));
+ const unity=await createUnityInstance(canvas,{dataUrl,codeUrl,frameworkUrl:'sword.framework.js?v=three',streamingAssetsUrl:'StreamingAssets',companyName:'Palina Sobal',productName:'Sword of Destiny',productVersion:'1.0',devicePixelRatio:1,matchWebGLToCanvasSize:false},n=>show(70+29*n));
  URL.revokeObjectURL(dataUrl);URL.revokeObjectURL(codeUrl);
  el('loading').hidden=true;document.body.classList.add('ready');canvas.focus({preventScroll:true});
 }

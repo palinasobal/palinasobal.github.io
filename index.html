@@ -309,7 +309,7 @@ const gallery=[
  work('castle','By the river','Nad rzeką',dual('Gouache','Gwasz')+' · 50 × 70 cm · 2024')+
  work('garden','In the garden','W ogrodzie',dual('Gouache','Gwasz')+' · 50 × 70 cm · 2025')+
  work('pencils','Still life with a pear','Martwa natura z gruszką',dual('Coloured pencils','Kredki')+' · 50 × 70 cm · 2026'),
- pair(work('guardian','Magic Guardian','Magiczny Strażnik','Procreate · 2025'),work('sword','Sword of Destiny','Miecz losu','Unity, C# · 2025',{note:['I programmed this 2D platformer using existing artwork. Fight your way to the sword.','Zaprogramowałam platformówkę 2D, korzystając z gotowych grafik. Pokonaj przeciwników i dotrzyj do miecza.']})),
+ pair(work('guardian','Magic Guardian','Magiczny Strażnik','Procreate · 2025'),work('sword','Sword of Destiny','Miecz losu','Unity, C# · 2025',{note:['I programmed this 2D platformer using existing artwork. Reach the sword in each of three trials, from the village to the night watch.','Zaprogramowałam platformówkę 2D, korzystając z gotowych grafik. Przejdź trzy próby, od wioski po nocną straż. Na końcu każdej drogi czeka miecz.']})),
  work('roofs','Life on the Rooftops','Codzienność na dachach',dual('Photographic triptych','Tryptyk fotograficzny')+' · 2026'),
 ];
 function hero(){cat.classList.toggle('sleep',asleep);cat.setAttribute('aria-label',asleep?(pl?'Obudź kota':'Wake the cat'):(pl?'Pogłaszcz kota':'Pet the cat'));$('#job').textContent=asleep?(pl?'Dyrektor artystyczny ma przerwę.':'Art director on a break.'):(pl?'Grafika 3D i animacja':'3D art & animation')}
@@ -482,9 +482,9 @@ function alignGame(){
 playSword.onclick=e=>{
  e.stopPropagation();if(key!=='sword'||playBox.open)return;
  const frame=document.createElement('iframe');frame.title=$('#title').textContent;
- frame.src='sword/index.html?lang='+(pl?'pl':'en')+'&start=map';frame.allow='autoplay; fullscreen';
+ frame.src='sword/index.html?v=three&lang='+(pl?'pl':'en');frame.allow='autoplay; fullscreen';
  playBox.setAttribute('aria-label',frame.title);
- $('#controlsSword').textContent=touch.matches?tr('Move with the arrows · W jump · F interact · ⚔ attack','Strzałki ruch · W skok · F interakcja · ⚔ atak'):tr('A/D or ← → to move · W to jump · Left click to attack · F to interact','A/D lub ← → ruch · W skok · Lewy przycisk myszy atak · F interakcja');
+ $('#controlsSword').textContent=touch.matches?tr('← → Move · ↑ Jump · ⚔ Attack · Reach the sword','← → Ruch · ↑ Skok · ⚔ Atak · Dotrzyj do miecza'):tr('A/D or ← → to move · W or ↑ to jump · Click or hold Space to attack','A/D lub ← → ruch · W lub ↑ skok · Kliknij lub przytrzymaj spację, by atakować');
  $('#closeSword').setAttribute('aria-label',tr('Close game','Zamknij grę'));
  frame.onload=()=>{if(playBox.open)frame.focus()};
  playBox.append(frame);playBox.showModal();alignGame();
