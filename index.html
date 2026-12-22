@@ -482,7 +482,7 @@ function alignGame(){
 playSword.onclick=e=>{
  e.stopPropagation();if(key!=='sword'||playBox.open)return;
  const frame=document.createElement('iframe');frame.title=$('#title').textContent;
- frame.src='sword/index.html?v=three&lang='+(pl?'pl':'en');frame.allow='autoplay; fullscreen';
+ frame.src='sword/index.html?v=chase1&lang='+(pl?'pl':'en');frame.allow='autoplay; fullscreen';
  playBox.setAttribute('aria-label',frame.title);
  $('#controlsSword').textContent=touch.matches?tr('← → Move · ↑ Jump · ⚔ Attack · Reach the sword','← → Ruch · ↑ Skok · ⚔ Atak · Dotrzyj do miecza'):tr('A/D or ← → to move · W or ↑ to jump · Click or hold Space to attack','A/D lub ← → ruch · W lub ↑ skok · Kliknij lub przytrzymaj spację, by atakować');
  $('#closeSword').setAttribute('aria-label',tr('Close game','Zamknij grę'));

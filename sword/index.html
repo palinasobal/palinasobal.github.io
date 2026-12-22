@@ -44,7 +44,7 @@ body:not(.playing) #pad{display:none}
  <div class="actions"><button id="replay"></button><button id="menu"></button></div>
 </section><div id="pad"><div><button data-key="1">←</button><button data-key="2">→</button></div><div><button data-key="3">↑</button><button data-key="5">⚔</button></div></div>
 <div id="loading" role="status"><strong id="name">Sword of Destiny</strong><progress value="0" max="100"></progress><small id="msg"></small><button id="again" hidden></button></div>
-<script src="sword.loader.js?v=three"></script>
+<script src="sword.loader.js?v=chase1"></script>
 <script>
 const params=new URLSearchParams(location.search),pl=params.get('lang')==='pl',tr=(a,b)=>pl?b:a;
 document.documentElement.lang=pl?'pl':'en';
@@ -65,7 +65,7 @@ function hint(text,ms){
  timer=setTimeout(()=>el('cue').hidden=true,ms);
 }
 function resetKeys(){press.clear();once.clear();document.querySelectorAll('.on').forEach(x=>x.classList.remove('on'))}
-window.swordStage=(n,p,d)=>{
+window.swordStage=(n,p,d,total)=>{
  const playing=n>0&&n<4;
  document.body.classList.toggle('playing',playing);
  el('trial').hidden=!playing;el('win').hidden=n!==4;
@@ -75,7 +75,7 @@ window.swordStage=(n,p,d)=>{
    el('stage').textContent=n+' / 3  ·  '+names[n-1];
    hint(tr('Reach the sword →','Dotrzyj do miecza →'),2550);
  }
- el('guards').textContent='⚔ '+d+' / '+(2*n-1);
+ el('guards').textContent='⚔ '+d+' / '+total;
  el('guards').title=tr('Guards defeated','Pokonani strażnicy');
  el('meter').style.transform='scaleX('+p/100+')';
  if(p===100)hint(tr('Sword claimed!','Miecz zdobyty!'),700);
@@ -100,7 +100,7 @@ async function unpack(key,mime){
   while(i<chunks.length){
    const j=i++;let error;
    for(let pass=0;pass<2;pass++){
-    try{const r=await fetch('sword.'+key+'.'+j+'.bin?v=three',{cache:pass?'reload':'default'});if(!r.ok)throw Error(r.status);chunks[j]=await r.arrayBuffer();break}catch(e){error=e}
+    try{const r=await fetch('sword.'+key+'.'+j+'.bin?v=chase1',{cache:pass?'reload':'default'});if(!r.ok)throw Error(r.status);chunks[j]=await r.arrayBuffer();break}catch(e){error=e}
    }
    if(!chunks[j])throw error;
    show(70*(++loaded)/(counts.data+counts.wasm));
@@ -112,12 +112,12 @@ async function unpack(key,mime){
 }
 async function launch(){
  show(0);
- const manifest=await fetch("build.json?v=three",{cache:"no-cache"});
+ const manifest=await fetch("build.json?v=chase1",{cache:"no-cache"});
  if(!manifest.ok)throw Error("Missing build manifest");
  counts=await manifest.json();
  if(![counts.wasm,counts.data].every(n=>Number.isInteger(n)&&n>0&&n<200))throw Error("Invalid build manifest");
  const [dataUrl,codeUrl]=await Promise.all([unpack('data','application/octet-stream'),unpack('wasm','application/wasm')]);
- const unity=await createUnityInstance(canvas,{dataUrl,codeUrl,frameworkUrl:'sword.framework.js?v=three',streamingAssetsUrl:'StreamingAssets',companyName:'Palina Sobal',productName:'Sword of Destiny',productVersion:'1.0',devicePixelRatio:1,matchWebGLToCanvasSize:false},n=>show(70+29*n));
+ const unity=await createUnityInstance(canvas,{dataUrl,codeUrl,frameworkUrl:'sword.framework.js?v=chase2',streamingAssetsUrl:'StreamingAssets',companyName:'Palina Sobal',productName:'Sword of Destiny',productVersion:'1.0',devicePixelRatio:1,matchWebGLToCanvasSize:false},n=>show(70+29*n));
  URL.revokeObjectURL(dataUrl);URL.revokeObjectURL(codeUrl);
  el('loading').hidden=true;document.body.classList.add('ready');canvas.focus({preventScroll:true});
 }
