@@ -240,7 +240,8 @@ body>.edge{display:none}#stage.full>.edge:not([hidden]){display:grid}
 #playBox form{display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 18px;gap:8px;min-height:48px;font-size:14px}
 #closeSword{color:inherit;font-size:26px;min-width:44px;min-height:44px;border:0;background:none;cursor:pointer}
 #closeSword:hover{color:var(--paw)}
-html:has(#playBox[open]){overflow:hidden}
+html:has(#playBox[open]){overflow:hidden;scrollbar-gutter:stable;scroll-snap-type:none}
+#games #stage:not(.full) :is(#playSword,.glass){top:calc(14px + var(--gameInset,0px))}
 @media(pointer:coarse),(max-width:650px){#playBox{width:100vw;border-radius:0}#playBox iframe{height:calc(100dvh - 48px);aspect-ratio:auto}#playBox form{font-size:13px}}
 </style></head><body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
@@ -467,6 +468,17 @@ movie.onplay=()=>{detailMode='auto';reveal(false)};
 movie.onloadedmetadata=filmSpace;
 
 const playSword=$('#playSword'),playBox=$('#playBox');
+function placeGameControls(){
+ if(playSword.hidden||focusMode||playBox.open||stage.hidden)return;
+ const offset=$('#games .band').getBoundingClientRect().bottom-stage.getBoundingClientRect().top;
+ stage.style.setProperty('--gameInset',Math.max(0,Math.min(stage.clientHeight-70,Math.ceil(offset)))+'px');
+}
+function alignGame(){
+ if(!focusMode&&!playSword.hidden&&pages[active]?.el===stage.parentElement){
+  window.scrollTo({top:Math.round(locate(pages[active])),behavior:'instant'});
+  placeGameControls();
+ }
+}
 playSword.onclick=e=>{
  e.stopPropagation();if(key!=='sword'||playBox.open)return;
  const frame=document.createElement('iframe');frame.title=$('#title').textContent;
@@ -475,15 +487,15 @@ playSword.onclick=e=>{
  $('#controlsSword').textContent=touch.matches?tr('Move with the arrows · W jump · F interact · ⚔ attack','Strzałki ruch · W skok · F interakcja · ⚔ atak'):tr('A/D or ← → to move · W to jump · Left click to attack · F to interact','A/D lub ← → ruch · W skok · Lewy przycisk myszy atak · F interakcja');
  $('#closeSword').setAttribute('aria-label',tr('Close game','Zamknij grę'));
  frame.onload=()=>{if(playBox.open)frame.focus()};
- playBox.append(frame);playBox.showModal();
+ playBox.append(frame);playBox.showModal();alignGame();
 };
-playBox.addEventListener('close',()=>{playBox.querySelector('iframe')?.remove();playSword.focus({preventScroll:true})});
+playBox.addEventListener('close',()=>{playBox.querySelector('iframe')?.remove();if(!playSword.hidden){alignGame();playSword.focus({preventScroll:true})}});
 playBox.addEventListener('click',e=>{e.stopPropagation();if(e.target===playBox)playBox.close()});
 window.addEventListener('message',e=>{
  if(playBox.open && e.origin===location.origin && e.source===playBox.querySelector('iframe')?.contentWindow && e.data==='sword:close')playBox.close()
 });
 function paint(){
- playSword.hidden=key!=='sword';playSword.textContent=tr('Play game','Zagraj');
+ playSword.hidden=key!=='sword';playSword.textContent=tr('Play game','Zagraj');if(!playSword.hidden)requestAnimationFrame(placeGameControls);
  unpeek();
  const n=indices[current],total=groups[current].length;
  const title=item.querySelector('strong').textContent;
@@ -591,7 +603,7 @@ function readScroll(){
   if(r.top-(page.i===workIndex?0:bands[page.i].offsetHeight/2)>mid)break;
   winner=j;
  }
- if(winner!==active){activate(winner);setHash(current)}if(mouse)gaze();
+ if(winner!==active){activate(winner);setHash(current)}placeGameControls();if(mouse)gaze();
 }
 window.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(readScroll)},{passive:true});
 function route(){if(playBox.open)playBox.close();if(focusMode)full(false);const i=location.hash==='#about'?5:sections.findIndex(s=>'#'+s[0]===location.hash);go(starts[i])}
